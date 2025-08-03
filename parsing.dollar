@@ -1,0 +1,19 @@
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://cbu.uz/uz/"
+
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+usd_element = soup.find('div', class_='exchange__item', attrs={'data-currency': 'USD'})
+
+if usd_element:
+    value_element = usd_element.find('div', class_='exchange__item_value')
+    if value_element:
+        usd_rate = value_element.text.replace('USD', '').strip()
+        print("Курс доллара:", usd_rate)
+    else:
+        print("Не удалось найти элемент с курсом доллара (exchange__item_value).")
+else:
+    print("Не удалось найти элемент с информацией о долларе (exchange__item, data-currency='USD').")
